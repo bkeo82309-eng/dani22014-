@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trực Page & Điều Hành Dịch Vụ Uber / Host Sky</title>
+  <style>
+    :root {
+      --bg: #0c1120;
+      --card: #151e36;
+      --card-2: #1c2846;
+      --card-3: #11182c;
+      --text: #eef2ff;
+      --muted: #9fb0e8;
+      --accent: #7dd3fc;
+      --accent-2: #c4b5fd;
+      --ok: #86efac;
+      --warn: #fcd34d;
+      --danger: #fca5a5;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1d2a4d 0%, var(--bg) 62%);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 18px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mode-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(125, 211, 252, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+    }
+
+    .mode-pill.admin {
+      background: rgba(252, 211, 77, 0.18);
+      color: var(--warn);
+      border-color: rgba(252, 211, 77, 0.42);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.14), rgba(196, 181, 253, 0.14));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--bg);
+      background: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 25px; }
+    h2 { margin: 0 0 12px; font-size: 18px; color: var(--accent); }
+    h3 { margin: 0 0 8px; font-size: 15px; color: var(--accent-2); }
+
+    .sub { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .grid-2 .card { margin-bottom: 0; }
+
+    .item-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .item-box:last-child { margin-bottom: 0; }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: 700;
+    }
+
+    .price { color: var(--ok); white-space: nowrap; }
+    .note { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    ul, ol { margin: 0; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+
+    pre {
+      background: #090d19;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      margin: 0 0 10px;
+      color: #e2e8f0;
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      background: #090d19;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+
+    textarea { min-height: 82px; resize: vertical; }
+
+    button {
+      border: none;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    button:hover { opacity: 0.92; }
+
+    .btn-main { background: var(--accent); color: var(--bg); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-add {
+      background: rgba(134, 239, 172, 0.16);
+      color: var(--ok);
+      border: 1px solid rgba(134, 239, 172, 0.35);
+    }
+    .btn-del {
+      background: rgba(252, 165, 165, 0.16);
+      color: var(--danger);
+      border: 1px solid rgba(252, 165, 165, 0.35);
+      padding: 5px 9px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .toast {
+      color: var(--ok);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Tabs cho sổ tay nghiệp vụ */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: var(--card-3);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .tab-btn.active {
+      background: rgba(125, 211, 252, 0.2);
+      color: var(--accent);
+      border-color: rgba(125, 211, 252, 0.45);
+    }
+
+    .term-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .term-card {
+      background: var(--card-3);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+
+    .term-key {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 13.5px;
+    }
+
+    .term-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Order history + QR */
+    .order-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .order-card { grid-template-columns: 1fr; }
+    }
+
+    .status-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(196, 181, 253, 0.18);
+      color: var(--accent-2);
+      margin-left: 6px;
+    }
+
+    .qr-box {
+      background: #ffffff;
+      color: #0b0f1c;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      min-width: 148px;
+    }
+
+    .qr-box svg {
+      display: block;
+      margin: 0 auto 6px;
+      width: 120px;
+      height: 120px;
+    }
+
+    .qr-code-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .share-box {
+      background: #090d19;
+      border: 1px dashed rgba(125, 211, 252, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <span class="mode-pill" id="modePill">CHẾ ĐỘ KHÁCH (CHỈ XEM)</span>
+      <div class="btn-row">
+        <button type="button" class="btn-main" id="copyCustomerLinkBtn">Sao chép link cho khách</button>
+        <button type="button" class="btn-ghost" id="toggleAdminBtn">Mở chỉnh sửa (Admin)</button>
+        <span class="toast" id="topToast"></span>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="badge" id="viewBadge"></div>
+      <h1 id="viewShopName"></h1>
+      <p class="sub" id="viewShopIntro"></p>
+    </section>
+
+    <!-- LỊCH & LUẬT -->
+    <div class="grid-2">
+      <section class="card">
+        <h2>Lịch nhận kèo & khung giờ</h2>
+        <div id="viewSchedule"></div>
+      </section>
+
+      <section class="card">
+        <h2>Lưu ý & luật chung</h2>
+        <ul id="viewRules"></ul>
+      </section>
+    </div>
+
+    <!-- BẢNG GIÁ -->
+    <section class="card">
+      <h2>Bảng giá dịch vụ</h2>
+      <div id="viewServices"></div>
+    </section>
+
+    <!-- LỊCH SỬ ĐƠN + MÃ QR RIÊNG -->
+    <section class="card">
+      <h2>Lịch sử đơn & Mã QR từng đơn</h2>
+      <p class="sub" style="margin-bottom: 12px; font-size: 13.5px;">
+        Mỗi đơn hàng có một mã QR riêng chứa thông tin tra cứu đơn.
+      </p>
+      <div id="viewOrders"></div>
+    </section>
+
+    <!-- FORM ĐĂNG KÝ CHO KHÁCH -->
+    <section class="card">
+      <h2>Form đăng ký nhanh cho khách</h2>
+      <pre id="viewBookingForm"></pre>
+      <button type="button" class="btn-main" id="copyFormBtn">Sao chép form đăng ký</button>
+      <span class="toast" id="formToast" style="margin-left: 8px;"></span>
+    </section>
+
+    <!-- SỔ TAY NGHIỆP VỤ TRỰC PAGE, TEST UBER/HOST, THUẬT NGỮ, SỔ KÈO & LOG ACC -->
+    <section class="card">
+      <h2>Sổ tay Trực Page · Test Uber/Host · Thuật ngữ · Sổ kèo & Log acc</h2>
+      <div class="tabs" id="handbookTabs">
+        <button type="button" class="tab-btn active" data-tab="forms">Form & Xử lý sự cố</button>
+        <button type="button" class="tab-btn" data-tab="glossary">Thuật ngữ Sky</button>
+        <button type="button" class="tab-btn" data-tab="testing">Test Uber & Host</button>
+        <button type="button" class="tab-btn" data-tab="ops">Quy trình · Sổ kèo · Log acc</button>
+      </div>
+      <div id="handbookContent"></div>
+    </section>
+
+    <!-- BẢNG CHỈNH SỬA CHO ADMIN -->
+    <section class="card hidden" id="adminPanel">
+      <h2>Bảng Chỉnh Sửa Dành Cho Admin</h2>
+      <p class="sub" style="margin-bottom: 14px; font-size: 13.5px;">
+        Sửa thông tin bên dưới, sau đó bấm <strong>Cập nhật & Tạo link cho khách</strong> để tạo link chia sẻ mới.
+      </p>
+
+      <div class="item-box">
+        <h3>1. Thông tin sạp</h3>
+        <div class="grid-2" style="margin-bottom: 0;">
+          <div>
+            <label for="inBadge">Trạng thái nhận đơn</label>
+            <input id="inBadge" type="text" />
+          </div>
+          <div>
+            <label for="inName">Tên sạp</label>
+            <input id="inName" type="text" />
+          </div>
+        </div>
+        <label for="inIntro">Giới thiệu ngắn</label>
+        <textarea id="inIntro"></textarea>
+      </div>
+
+      <div class="item-box">
+        <h3>2. Lịch nhận kèo & khung giờ</h3>
+        <div id="adminScheduleList"></div>
+        <button type="button" class="btn-add" id="addSchBtn">+ Thêm khung giờ</button>
+      </div>
+
+      <div class="item-box">
+        <h3>3. Bảng giá dịch vụ</h3>
+        <div id="adminServicesList"></div>
+        <button type="button" class="btn-add" id="addSrvBtn">+ Thêm gói dịch vụ</button>
+      </div>
+
+      <div class="item-box">
+        <h3>4. Luật sạp & lưu ý</h3>
+        <div id="adminRulesList"></div>
+        <button type="button" class="btn-add" id="addRuleBtn">+ Thêm lưu ý</button>
+      </div>
+
+      <div class="item-box">
+        <h3>5. Lịch sử đơn & QR riêng từng đơn</h3>
+        <div id="adminOrdersList"></div>
+        <button type="button" class="btn-add" id="addOrderBtn">+ Thêm đơn mới vào lịch sử</button>
+      </div>
+
+      <div class="item-box">
+        <h3>6. Form đăng ký mẫu gửi khách</h3>
+        <textarea id="inBookingForm" style="min-height: 110px;"></textarea>
+      </div>
+
+      <div class="share-box">
+        <h3>7. Link chia sẻ cho khách</h3>
+        <div class="btn-row" style="margin-bottom: 8px;">
+          <button type="button" class="btn-main" id="saveAndLinkBtn">Cập nhật & Tạo link cho khách</button>
+          <button type="button" class="btn-ghost" id="resetDefaultBtn">Khôi phục mặc định</button>
+          <span class="toast" id="adminToast"></span>
+        </div>
+        <pre id="shareLinkBox"></pre>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const HANDBOOK = {
+      forms: [
+        {
+          title: "Form 1: Chốt đơn gửi khách",
+          body: `📋 PHIẾU ĐĂNG KÝ DỊCH VỤ - [TÊN SẠP]
+• Tên khách (Ingame / FB): 
+• Gói dịch vụ (CR full / Eden / Quest / Host...): 
+• Hình thức (Dắt tay / Log acc): 
+• Khung giờ chạy mong muốn: 
+• Yêu cầu đặc biệt (VD: không độn thổ, mở mic, chỉ đi map...): 
+• Hình thức thanh toán (CK / Tim / IAP): 
+
+👉 Bạn điền thông tin và gửi kèm bill thanh toán giúp sạp nhé!`
+        },
+        {
+          title: "Form 2: Thả kèo vào nhóm nội bộ",
+          body: `🛵 [KÈO MỚI - MÃ ĐƠN #01]
+• Dịch vụ: [VD: CR 3 vạch + Quest ngày]
+• Hình thức: [Dắt tay / Log acc]
+• Thời gian: [VD: 20h00 hôm nay]
+• Lưu ý của khách: [VD: Khách là moth, không độn thổ]
+• Công nhận được: [Số tiền / Số tim Uber nhận]
+
+👉 Ai nhận kèo này thả react hoặc comment "Nhận" nhé!`
+        },
+        {
+          title: "Form 3: Nhắc lịch & gửi mã kết bạn (trước 10–15 phút)",
+          body: `⏰ NHẮC LỊCH CHẠY DỊCH VỤ
+Chào [Tên khách], chỉ còn 15 phút nữa là đến lịch [Tên gói dịch vụ] của bạn lúc [Giờ hẹn].
+
+• Uber/Host phụ trách: [Tên Uber/Host]
+• Mã kết bạn (Sky Code): [Dán mã hoặc link QR]
+
+Bạn chuẩn bị vào game và nhập mã trước giúp sạp để đúng giờ xuất phát nhé! 🕯️✨`
+        },
+        {
+          title: "Xử lý Uber đến muộn: Nhắn khách & Nhắn Uber",
+          body: `[Nhắn khách]
+Chào [Tên khách], sạp rất xin lỗi vì [Tên Uber] đang gặp chút trục trặc nên sẽ vào trễ khoảng [5–10] phút so với lịch [Giờ hẹn]. Sạp đã đôn đốc bạn chạy ngay rồi ạ. Mong bạn thông cảm giúp sạp, sạp sẽ [tặng thêm 1 tim / bù thêm thời gian / ưu tiên chạy gọn lẹ] để bù lại cho bạn nhé! 🕯️✨
+
+[Nhắn Uber trong nhóm]
+⚠️ [NHẮC KÈO TRỄ GIỜ - MÃ ĐƠN #XX]
+Khách [Tên khách] đang chờ kèo [Tên gói dịch vụ] lúc [Giờ hẹn]. Bạn báo giúp mình chính xác mấy phút nữa vào được để mình báo khách, tránh để khách đợi mù mờ nhé!`
+        },
+        {
+          title: "Xử lý đổi người chạy gấp: Nhắn khách & Thả kèo gấp",
+          body: `[Nhắn khách]
+Chào [Tên khách], sạp thành thật xin lỗi vì [Tên Uber] có việc đột xuất không thể vào đúng giờ cho bạn được. Để không làm lỡ thời gian của bạn, sạp xin chuyển kèo sang cho [Tên Uber mới] chạy ngay giúp bạn (hoặc bạn muốn dời sang khung giờ khác thì nhắn sạp xếp lại nhé). Bạn xác nhận giúp sạp để mình gửi mã kết bạn mới ạ! 🙏
+
+[Thả kèo gấp]
+🚨 [THẢ KÈO GẤP - CẦN NGƯỜI CHẠY NGAY]
+• Mã đơn: [#XX] - [Tên gói dịch vụ]
+• Hình thức: [Dắt tay / Log acc]
+• Khách đang chờ: [Tên khách] - Lưu ý: [Ghi chú]
+• Công: [Số tiền / Số tim]
+👉 Ai rảnh vào chạy ngay được nhắn "Nhận" giúp mình nhé!`
+        },
+        {
+          title: "Xử lý đổi giờ / hủy kèo sát giờ",
+          body: `[Còn trống lịch]
+Dạ vâng, sạp đã ghi nhận đổi lịch cho bạn sang [Khung giờ mới] ngày [Ngày]. Gói: [Tên gói] · Uber/Host: [Tên]. Trước giờ chạy khoảng 15 phút sạp sẽ nhắn nhắc lại nhé!
+
+[Kín lịch / chưa có Uber]
+Chào [Tên khách], khung [Khung giờ mới] hiện tại bên sạp đang [kín lịch / chưa có Uber trống ca]. Bạn xem giúp sạp có thể chuyển sang [Khung giờ gợi ý 1] hoặc [Khung giờ gợi ý 2] được không ạ?
+
+[Đổi gấp / hủy sát giờ theo luật sạp]
+Chào [Tên khách], do bạn báo [đổi lịch gấp / hủy kèo] sát giờ chạy nên theo quy định của sạp, [giữ phí giữ slot XX% / bảo lưu đơn và chạy trong X ngày]. Mong bạn thông cảm!`
+        }
+      ],
+      glossary: [
+        { k: "CR (Candle Run)", d: "Đi farm ánh sáng/nến trắng ở các map (thường tính theo vạch nến, map hoặc thời gian)." },
+        { k: "Eden / EOE", d: "Eye of Eden — map cuối hiến ánh sáng nhận nến đỏ; khách có thể đặt Eden full hoặc tới PNR." },
+        { k: "PNR", d: "Point of No Return — điểm không thể quay lại ở cuối đường dẫn vào khu vực hiến tế trong Eden." },
+        { k: "WL / Sao", d: "Winged Light — ngôi sao phát sáng giúp tăng số cánh/năng lượng bay." },
+        { k: "Quest / DQ", d: "Daily Quest — nhiệm vụ hằng ngày trong game." },
+        { k: "Geyser & Grandma", d: "Hai điểm nhận wax/nến lớn theo chu kỳ cố định mỗi 2 tiếng." },
+        { k: "Nến trắng & AC", d: "Nến trắng dùng mở khóa/kết bạn/tặng tim; AC (Ascended Candle) là nến đỏ nhận sau khi đi Eden." },
+        { k: "Tim / IAP / SP", d: "Tim (Heart), IAP (vật phẩm mua tiền thật), SP/AP (Season/Adventure Pass - vé mùa)." },
+        { k: "TS & WB", d: "TS (Travelling Spirit - thần linh du hành), WB (Wing Buff - nâng cấp vĩnh viễn nhận sao sau Eden)." },
+        { k: "Dắt tay & Log acc", d: "Dắt tay: nắm tay/đi cùng Uber. Log acc: đăng nhập trực tiếp vào tài khoản khách để chạy." },
+        { k: "Độn thổ & OOB", d: "Độn thổ: mẹo đi xuyên địa hình/tường/sàn. OOB (Out of Bounds): khu vực ngoài đường đi thông thường." },
+        { k: "Chibi / Chibi fall & TP", d: "Chibi: dạng lùn, Chibi fall: mẹo rơi xuyên sàn. TP (Teleport): dịch chuyển tới bạn bè." },
+        { k: "Skid, Moth, Butterfly, Vet", d: "Skid: người chơi Sky. Moth: người mới. Butterfly: bắt đầu quen game. Vet: người chơi lâu năm." }
+      ],
+      testing: [
+        {
+          title: "Form đăng ký test Uber",
+          body: `🛵 PHIẾU ĐĂNG KÝ TEST UBER - [TÊN SẠP]
+• Tên ứng viên (Ingame / FB): 
+• Khung giờ online thường xuyên: 
+• Gói muốn chạy chính (CR full / CR map lẻ / Eden / Quest / WL): 
+• Hình thức có thể chạy (Dắt tay / Log acc): 
+• Có dùng độn thổ / chibi fall không: [Có / Không / Tùy map]
+• Cam kết không dùng hack/tool/cheat: [Đồng ý]`
+        },
+        {
+          title: "Form chấm điểm test Uber & Thông báo kết quả",
+          body: `📝 PHIẾU ĐÁNH GIÁ TEST UBER - [TÊN ỨNG VIÊN]
+• Người test: [Tên] | Ngày: [DD/MM] | Cung đường: [VD: CR map 1–6]
+1. Tốc độ & độ mượt khi dắt tay: [/10]
+2. Độ thuộc đường & xử lý tình huống: [/10]
+3. Sự chú ý & quan sát khách: [/10]
+4. Tuân thủ luật sạp (độn thổ, lều/prop, không tool/hack): [Đạt / Không đạt]
+• Kết quả: [ĐẬU / TEST LẠI / CHƯA ĐẠT]
+
+[Thông báo đậu]
+🎉 CHÚC MỪNG [Tên ứng viên] ĐÃ VƯỢT QUA BÀI TEST UBER! Mảng nhận: [Gói]. Chào mừng gia nhập team [Tên sạp]! 🕯️✨
+
+[Thông báo chưa đậu / test lại]
+Chào [Tên ứng viên], cảm ơn bạn đã tham gia test Uber. Điểm cần cải thiện: [Nêu cụ thể]. Hướng tiếp theo: [Luyện thêm & test lại sau X ngày].`
+        },
+        {
+          title: "Kịch bản test Host đồng hành (15–20 phút)",
+          body: `• Bước 1 (3–5p) Chào hỏi & mở đầu: Đóng vai khách hơi ngại hoặc hơi chán, quan sát Host mở lời tự nhiên, không gượng gạo.
+• Bước 2 (5–7p) Duy trì nhịp & khoảng lặng: Thử im lặng vài giây hoặc đổi chủ đề, xem Host gợi mở nhẹ nhàng và lắng nghe không lấn át.
+• Bước 3 (5p) Ranh giới & tình huống nhạy cảm: Thử 3 tình huống — (A) khách muốn ngồi im ngắm cảnh, (B) khách kể chuyện buồn/áp lực, (C) câu hỏi riêng tư — xem Host tôn trọng ranh giới và đồng cảm chân thành.
+• Bước 4 (2–3p) Kết thúc: Báo sắp off, xem Host chào kết ấm áp, gọn gàng, không bám hay tạo áy náy.`
+        },
+        {
+          title: "Form đánh giá test Host đồng hành",
+          body: `📝 PHIẾU ĐÁNH GIÁ TEST HOST ĐỒNG HÀNH - [TÊN ỨNG VIÊN]
+• Thời lượng: [15–20p] | Hình thức: [Chat / Voice / Kết hợp]
+1. Mở đầu & tạo không khí: [/10]
+2. Khả năng lắng nghe & duy trì nhịp: [/10]
+3. Sự tinh tế & tôn trọng ranh giới: [/10]
+4. Chào kết & giữ trải nghiệm: [/10]
+5. Tuân thủ luật sạp & bảo mật: [Đạt / Không đạt]
+• Điểm mạnh: | Điểm cần cải thiện:
+• Kết quả: [ĐẬU / TEST LẠI / CHƯA ĐẠT] | Hợp kiểu khách: [Tâm sự / Ngồi chill / Hoạt náo]`
+        }
+      ],
+      ops: [
+        {
+          title: "Quy trình trực page 6 bước",
+          body: `1. Tiếp nhận & tư vấn gói dịch vụ, hình thức, khung giờ và lưu ý riêng (moth, không độn thổ, mở mic...).
+2. Gửi form chốt đơn và xác nhận thanh toán/bill đúng luật sạp.
+3. Thả kèo và giao đơn cho Uber/Host trên nhóm nội bộ.
+4. Nhắc lịch và gửi mã kết bạn (Sky Code / link QR) trước giờ chạy 10–15 phút.
+5. Theo dõi tiến độ và xử lý phát sinh (trễ giờ, đổi Uber, rớt mạng, đổi lịch).
+6. Nghiệm thu sau kèo, hỏi thăm trải nghiệm và lưu sổ kèo / công chạy.`
+        },
+        {
+          title: "Sổ kèo, công chạy & doanh thu",
+          body: `• Thông tin đơn & lịch: Mã đơn | Ngày & Giờ | Khách & Gói (dắt tay/log acc) | Uber/Host | Trạng thái (Chờ chạy / Đang chạy / Hoàn thành / Đổi lịch / Hủy).
+• Tiền & công: Giá trị đơn | Công Uber/Host (tiền hoặc tim) | Lợi nhuận sạp / Hoa hồng | Tình trạng thanh toán (Đã nhận bill / Chờ thanh toán / Đã trả công / Chưa trả công).
+• Quy tắc: Tách riêng đơn hoàn thành với đơn hủy/bảo lưu; ghi rõ đơn vị tiền và tim; ghi chú lý do khi đổi lịch hoặc hỗ trợ bù.`
+        },
+        {
+          title: "Nguyên tắc bảo mật & an toàn khi log acc",
+          body: `• Chỉ giao tài khoản cho người chạy uy tín, đã qua xác minh/test; tuyệt đối không dùng hack, tool, mod hay phần mềm can thiệp.
+• Chỉ làm đúng phạm vi đơn: không tự ý tiêu nến/tim, mua đồ, đổi tên, gửi quà, unfriend/block hoặc đổi thông tin bảo mật nếu khách không yêu cầu.
+• Tôn trọng quyền riêng tư: không chụp/chia sẻ danh sách bạn bè, tin nhắn hay vật phẩm riêng tư của khách.
+• Thoát tài khoản ngay sau khi xong, không lưu thông tin đăng nhập trên thiết bị hay ghi chú cá nhân, nhắc khách kiểm tra lại và đổi mã bảo mật nếu cần.`
+        }
+      ]
+    };
+
+    const DEFAULT_DATA = {
+      statusBadge: "Đang nhận đơn hôm nay",
+      shopName: "Sạp Sky - Uber & Host Đồng Hành",
+      shopIntro: "Chạy CR, Quest, Eden, tìm sao và Host trò chuyện/đi dạo nhẹ nhàng. Khách xem thông tin & mã QR từng đơn, đặt lịch qua tin nhắn chính chủ.",
+      schedule: [
+        { label: "Khung sáng / trưa", detail: "08:00 - 12:00 (Còn slot 09:30, 11:00)" },
+        { label: "Khung chiều / tối", detail: "14:00 - 22:00 (Còn slot 19:30, 21:00)" }
+      ],
+      services: [
+        {
+          name: "CR (Candle Run) - Dắt tay",
+          price: "Liên hệ báo giá",
+          note: "Chạy theo gói nến hoặc map thỏa thuận, báo trước nếu không độn thổ."
+        },
+        {
+          name: "Quest ngày + Tìm sao (WL)",
+          price: "Liên hệ báo giá",
+          note: "Hỗ trợ làm nhiệm vụ hằng ngày và gom sao theo nhu cầu."
+        },
+        {
+          name: "Host đồng hành / Trò chuyện",
+          price: "Tính theo thời gian",
+          note: "Ngồi chill, chụp ảnh, dạo map hoặc lắng nghe tâm sự nhẹ nhàng."
+        }
+      ],
+      rules: [
+        "Không dùng hack, tool hay phần mềm can thiệp trái phép.",
+        "Báo rõ nếu có yêu cầu đặc biệt như không độn thổ hoặc khách là moth.",
+        "Đổi lịch vui lòng báo trước giờ hẹn để tiện sắp xếp.",
+        "Thông tin log acc (nếu có) chỉ dùng đúng mục đích đơn hàng và thoát ngay sau khi xong."
+      ],
+      orders: [
+        {
+          code: "SKY-101",
+          customer: "Khách A",
+          service: "CR 3 vạch + Quest (Dắt tay)",
+          time: "29/11 - 20:00",
+          status: "Hoàn thành",
+          qrPayload: "DON:SKY-101|GOI:CR 3 vach + Quest|GIO:29/11 20:00"
+        },
+        {
+          code: "SKY-102",
+          customer: "Khách B",
+          service: "Host 30 phút (Chat)",
+          time: "29/11 - 21:30",
+          status: "Chờ chạy",
+          qrPayload: "DON:SKY-102|GOI:Host 30p|GIO:29/11 21:30"
+        }
+      ],
+      bookingForm: `PHIẾU ĐẶT LỊCH DỊCH VỤ SKY
+• Tên / Nick:
+• Gói dịch vụ:
+• Hình thức (Dắt tay / Log acc / Host):
+• Khung giờ mong muốn:
+• Ghi chú (moth, không độn thổ, mic/chat...):`
+    };
+
+    const DRAFT_KEY = "sky_all_in_one_draft_v1";
+
+    function encodeData(obj) {
+      const jsonStr = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodeData(token) {
+      if (!token) return null;
+      const base64 = token.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((token.length + 3) % 4);
+      const bin = atob(base64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function normalizeState(raw) {
+      return {
+        statusBadge: String(raw?.statusBadge ?? DEFAULT_DATA.statusBadge),
+        shopName: String(raw?.shopName ?? DEFAULT_DATA.shopName),
+        shopIntro: String(raw?.shopIntro ?? DEFAULT_DATA.shopIntro),
+        schedule: Array.isArray(raw?.schedule) ? raw.schedule : structuredClone(DEFAULT_DATA.schedule),
+        services: Array.isArray(raw?.services) ? raw.services : structuredClone(DEFAULT_DATA.services),
+        rules: Array.isArray(raw?.rules) ? raw.rules : structuredClone(DEFAULT_DATA.rules),
+        orders: Array.isArray(raw?.orders) ? raw.orders : structuredClone(DEFAULT_DATA.orders),
+        bookingForm: String(raw?.bookingForm ?? DEFAULT_DATA.bookingForm)
+      };
+    }
+
+    function loadInitialState() {
+      const hash = window.location.hash || "";
+      const match = hash.match(/d=([A-Za-z0-9\-_]+)/);
+      if (match && match[1]) {
+        try {
+          const parsed = decodeData(match[1]);
+          if (parsed && typeof parsed === "object") return normalizeState(parsed);
+        } catch {}
+      }
+      try {
+        const draft = localStorage.getItem(DRAFT_KEY);
+        if (draft) return normalizeState(JSON.parse(draft));
+      } catch {}
+      return normalizeState(DEFAULT_DATA);
+    }
+
+    let state = loadInitialState();
+    let isAdminOpen = new URLSearchParams(window.location.search).get("admin") === "1";
+    let activeTab = "forms";
+
+    // QR Generator (Versions 1..6, Byte mode, ECC Level L)
+    const QRGen = (() => {
+      const EXP = new Uint8Array(256);
+      const LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+      function gfMul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+
+      function rsGenerator(ecLen) {
+        let poly = [1];
+        for (let i = 0; i < ecLen; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          const factor = EXP[i];
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], factor);
+          }
+          poly = next;
+        }
+        return poly.slice(1);
+      }
+
+      function rsEncode(data, ecLen) {
+        const gen = rsGenerator(ecLen);
+        const rem = new Array(ecLen).fill(0);
+        for (const d of data) {
+          const top = d ^ rem[0];
+          rem.shift();
+          rem.push(0);
+          for (let i = 0; i < ecLen; i++) rem[i] ^= gfMul(gen[i], top);
+        }
+        return rem;
+      }
+
+      const SPECS = [
+        [1, 26, 7, 1],
+        [2, 44, 10, 1],
+        [3, 70, 15, 1],
+        [4, 100, 20, 1],
+        [5, 134, 26, 1],
+        [6, 172, 18, 2]
+      ];
+      const ALIGN_POS = { 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34] };
+
+      function pickSpec(byteLen) {
+        for (const s of SPECS) {
+          const [ver, total, ecPerBlock, blocks] = s;
+          const dataCap = total - ecPerBlock * blocks;
+          const overhead = ver < 10 ? 2 : 3;
+          if (byteLen + overhead <= dataCap) return s;
+        }
+        return SPECS[SPECS.length - 1];
+      }
+
+      function buildBits(text, ver, dataCapBytes) {
+        const raw = new TextEncoder().encode(text);
+        const bytes = raw.slice(0, Math.max(1, dataCapBytes - 2));
+        const bits = [];
+        const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, ver < 10 ? 8 : 16);
+        for (const b of bytes) pushBits(b, 8);
+        const totalBits = dataCapBytes * 8;
+        const termLen = Math.min(4, totalBits - bits.length);
+        if (termLen > 0) pushBits(0, termLen);
+        while (bits.length % 8 !== 0) bits.push(0);
+        const out = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let v = 0;
+          for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+          out.push(v);
+        }
+        const pads = [0xec, 0x11];
+        let p = 0;
+        while (out.length < dataCapBytes) out.push(pads[(p++) % 2]);
+        return out;
+      }
+
+      function placeFinder(mat, r, c) {
+        for (let dr = -1; dr <= 7; dr++) {
+          for (let dc = -1; dc <= 7; dc++) {
+            const rr = r + dr, cc = c + dc;
+            if (rr < 0 || rr >= mat.length || cc < 0 || cc >= mat.length) continue;
+            const inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+            const border = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+            const center = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+            mat[rr][cc] = inBox && (border || center) ? 1 : 0;
+          }
+        }
+      }
+
+      function placeAlign(mat, r, c) {
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            const dist = Math.max(Math.abs(dr), Math.abs(dc));
+            mat[r + dr][c + dc] = (dist === 2 || dist === 0) ? 1 : 0;
+          }
+        }
+      }
+
+      function makeMatrix(text) {
+        const bytes = new TextEncoder().encode(text);
+        const [ver, totalCW, ecPerBlock, blocks] = pickSpec(bytes.length);
+        const size = 17 + ver * 4;
+        const dataCap = totalCW - ecPerBlock * blocks;
+        const dataCW = buildBits(text, ver, dataCap);
+
+        const shortBlockLen = Math.floor(dataCap / blocks);
+        const longBlocks = dataCap % blocks;
+        const dataGroups = [], ecGroups = [];
+        let offset = 0;
+        for (let b = 0; b < blocks; b++) {
+          const len = shortBlockLen + (b >= blocks - longBlocks ? 1 : 0);
+          const slice = dataCW.slice(offset, offset + len);
+          offset += len;
+          dataGroups.push(slice);
+          ecGroups.push(rsEncode(slice, ecPerBlock));
+        }
+
+        const finalCW = [];
+        const maxDataLen = Math.max(...dataGroups.map((g) => g.length));
+        for (let i = 0; i < maxDataLen; i++) for (const g of dataGroups) if (i < g.length) finalCW.push(g[i]);
+        for (let i = 0; i < ecPerBlock; i++) for (const g of ecGroups) finalCW.push(g[i]);
+
+        const stream = [];
+        for (const cw of finalCW) for (let b = 7; b >= 0; b--) stream.push((cw >> b) & 1);
+
+        const mat = Array.from({ length: size }, () => new Array(size).fill(-1));
+        placeFinder(mat, 0, 0);
+        placeFinder(mat, 0, size - 7);
+        placeFinder(mat, size - 7, 0);
+        if (ver >= 2) {
+          const pos = ALIGN_POS[ver];
+          for (const ar of pos) for (const ac of pos) {
+            if ((ar === 6 && ac === 6) || (ar === 6 && ac === size - 7) || (ar === size - 7 && ac === 6)) continue;
+            placeAlign(mat, ar, ac);
+          }
+        }
+        for (let i = 8; i < size - 8; i++) {
+          mat[6][i] = i % 2 === 0 ? 1 : 0;
+          mat[i][6] = i % 2 === 0 ? 1 : 0;
+        }
+        mat[size - 8][8] = 1;
+
+        for (let i = 0; i < 9; i++) {
+          if (mat[8][i] === -1) mat[8][i] = 0;
+          if (mat[i][8] === -1) mat[i][8] = 0;
+        }
+        for (let i = size - 8; i < size; i++) {
+          if (mat[8][i] === -1) mat[8][i] = 0;
+          if (mat[i][8] === -1) mat[i][8] = 0;
+        }
+
+        let bitIdx = 0, dir = -1;
+        for (let col = size - 1; col > 0; col -= 2) {
+          if (col === 6) col = 5;
+          const rows = dir === -1
+            ? Array.from({ length: size }, (_, k) => size - 1 - k)
+            : Array.from({ length: size }, (_, k) => k);
+          for (const r of rows) {
+            for (const c of [col, col - 1]) {
+              if (mat[r][c] === -1) {
+                const bit = bitIdx < stream.length ? stream[bitIdx++] : 0;
+                const mask = (r + c) % 2 === 0 ? 1 : 0;
+                mat[r][c] = bit ^ mask;
+              }
+            }
+          }
+          dir *= -1;
+        }
+
+        let rem = 0b01000 << 10;
+        for (let i = 14; i >= 10; i--) if ((rem >> i) & 1) rem ^= 0x537 << (i - 10);
+        const fmtCode = (((0b01000 << 10) | rem) ^ 0x5412) & 0x7fff;
+        const fmtBits = [];
+        for (let i = 14; i >= 0; i--) fmtBits.push((fmtCode >> i) & 1);
+        const hCoords = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+        for (let i = 0; i < 15; i++) mat[hCoords[i][0]][hCoords[i][1]] = fmtBits[i];
+        for (let i = 0; i < 7; i++) mat[size - 1 - i][8] = fmtBits[i];
+        for (let i = 7; i < 15; i++) mat[8][size - 15 + i] = fmtBits[i];
+        return mat;
+      }
+
+      function toSvg(text) {
+        const mat = makeMatrix(text || "SKY");
+        const n = mat.length, quiet = 2, total = n + quiet * 2;
+        let rects = `<rect x="0" y="0" width="${total}" height="${total}" fill="#ffffff"/>`;
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (mat[r][c] === 1) rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1" fill="#0b0f1c"/>`;
+          }
+        }
+        return `<svg viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges" aria-label="Mã QR đơn hàng">${rects}</svg>`;
+      }
+
+      return { toSvg };
+    })();
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) { return escapeHtml(str); }
+
+    function buildShareUrl() {
+      return `${window.location.origin}${window.location.pathname}#d=${encodeData(state)}`;
+    }
+
+    function renderHandbook() {
+      const box = document.getElementById("handbookContent");
+      if (activeTab === "glossary") {
+        box.innerHTML = `<div class="term-grid">${HANDBOOK.glossary.map((t) => `
+          <div class="term-card">
+            <div class="term-key">${escapeHtml(t.k)}</div>
+            <div class="term-desc">${escapeHtml(t.d)}</div>
+          </div>
+        `).join("")}</div>`;
+        return;
+      }
+      const list = HANDBOOK[activeTab] || [];
+      box.innerHTML = list.map((sec) => `
+        <div class="item-box">
+          <h3>${escapeHtml(sec.title)}</h3>
+          <pre style="margin-bottom:0;">${escapeHtml(sec.body)}</pre>
+        </div>
+      `).join("");
+    }
+
+    function renderCustomerView() {
+      document.getElementById("viewBadge").textContent = state.statusBadge;
+      document.getElementById("viewShopName").textContent = state.shopName;
+      document.getElementById("viewShopIntro").textContent = state.shopIntro;
+
+      document.getElementById("viewSchedule").innerHTML = state.schedule.map((s) => `
+        <div class="item-box">
+          <div class="item-top"><span>${escapeHtml(s.label)}</span></div>
+          <div class="note">${escapeHtml(s.detail)}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("viewRules").innerHTML = state.rules.map((r) => `<li>${escapeHtml(r)}</li>`).join("");
+
+      document.getElementById("viewServices").innerHTML = state.services.map((v) => `
+        <div class="item-box">
+          <div class="item-top">
+            <span>${escapeHtml(v.name)}</span>
+            <span class="price">${escapeHtml(v.price)}</span>
+          </div>
+          <div class="note">${escapeHtml(v.note)}</div>
+        </div>
+      `).join("");
+
+      const ordEl = document.getElementById("viewOrders");
+      if (!state.orders.length) {
+        ordEl.innerHTML = `<div class="note">Chưa có đơn nào trong lịch sử.</div>`;
+      } else {
+        ordEl.innerHTML = state.orders.map((o) => {
+          const qrText = (o.qrPayload && o.qrPayload.trim())
+            ? o.qrPayload.trim()
+            : `DON:${o.code}|KHACH:${o.customer}|GOI:${o.service}|GIO:${o.time}`;
+          return `
+            <div class="order-card">
+              <div>
+                <div class="item-top">
+                  <span>Mã đơn: ${escapeHtml(o.code)} <span class="status-tag">${escapeHtml(o.status)}</span></span>
+                </div>
+                <div class="note"><strong>Khách:</strong> ${escapeHtml(o.customer)} · <strong>Giờ:</strong> ${escapeHtml(o.time)}</div>
+                <div class="note"><strong>Dịch vụ:</strong> ${escapeHtml(o.service)}</div>
+                <div class="note"><strong>Nội dung QR:</strong> ${escapeHtml(qrText)}</div>
+              </div>
+              <div class="qr-box">
+                ${QRGen.toSvg(qrText)}
+                <div class="qr-code-label">${escapeHtml(o.code)}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("viewBookingForm").textContent = state.bookingForm;
+    }
+
+    function renderAdminForms() {
+      document.getElementById("inBadge").value = state.statusBadge;
+      document.getElementById("inName").value = state.shopName;
+      document.getElementById("inIntro").value = state.shopIntro;
+      document.getElementById("inBookingForm").value = state.bookingForm;
+
+      document.getElementById("adminScheduleList").innerHTML = state.schedule.map((s, idx) => `
+        <div class="item-box">
+          <div class="item-top" style="margin-bottom:8px;">
+            <span>Khung giờ #${idx + 1}</span>
+            <button type="button" class="btn-del" data-del-sch="${idx}">Xóa</button>
+          </div>
+          <div class="grid-2" style="margin-bottom:0;">
+            <div><label>Nhãn khung giờ</label><input type="text" class="ad-sch-label" value="${escapeAttr(s.label)}" /></div>
+            <div><label>Chi tiết / slot</label><input type="text" class="ad-sch-detail" value="${escapeAttr(s.detail)}" /></div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("adminServicesList").innerHTML = state.services.map((v, idx) => `
+        <div class="item-box">
+          <div class="item-top" style="margin-bottom:8px;">
+            <span>Gói #${idx + 1}</span>
+            <button type="button" class="btn-del" data-del-srv="${idx}">Xóa</button>
+          </div>
+          <div class="grid-2" style="margin-bottom:0;">
+            <div><label>Tên gói</label><input type="text" class="ad-srv-name" value="${escapeAttr(v.name)}" /></div>
+            <div><label>Giá</label><input type="text" class="ad-srv-price" value="${escapeAttr(v.price)}" /></div>
+          </div>
+          <label>Mô tả</label>
+          <input type="text" class="ad-srv-note" value="${escapeAttr(v.note)}" />
+        </div>
+      `).join("");
+
+      document.getElementById("adminRulesList").innerHTML = state.rules.map((r, idx) => `
+        <div class="item-box">
+          <div class="item-top" style="margin-bottom:8px;">
+            <span>Lưu ý #${idx + 1}</span>
+            <button type="button" class="btn-del" data-del-rule="${idx}">Xóa</button>
+          </div>
+          <input type="text" class="ad-rule-text" value="${escapeAttr(r)}" />
+        </div>
+      `).join("");
+
+      document.getElementById("adminOrdersList").innerHTML = state.orders.map((o, idx) => `
+        <div class="item-box">
+          <div class="item-top" style="margin-bottom:8px;">
+            <span>Đơn #${idx + 1} (${escapeHtml(o.code)})</span>
+            <button type="button" class="btn-del" data-del-ord="${idx}">Xóa đơn</button>
+          </div>
+          <div class="grid-2" style="margin-bottom:0;">
+            <div><label>Mã đơn</label><input type="text" class="ad-ord-code" value="${escapeAttr(o.code)}" /></div>
+            <div><label>Trạng thái</label><input type="text" class="ad-ord-status" value="${escapeAttr(o.status)}" /></div>
+          </div>
+          <div class="grid-2" style="margin-bottom:0;">
+            <div><label>Khách</label><input type="text" class="ad-ord-customer" value="${escapeAttr(o.customer)}" /></div>
+            <div><label>Thời gian chạy</label><input type="text" class="ad-ord-time" value="${escapeAttr(o.time)}" /></div>
+          </div>
+          <label>Gói / dịch vụ</label>
+          <input type="text" class="ad-ord-service" value="${escapeAttr(o.service)}" />
+          <label>Nội dung mã hóa trong QR riêng của đơn này</label>
+          <input type="text" class="ad-ord-qr" value="${escapeAttr(o.qrPayload)}" />
+        </div>
+      `).join("");
+
+      document.getElementById("shareLinkBox").textContent = buildShareUrl();
+    }
+
+    function syncAdminInputsToState() {
+      if (document.getElementById("adminPanel").classList.contains("hidden")) return;
+      state.statusBadge = document.getElementById("inBadge").value.trim();
+      state.shopName = document.getElementById("inName").value.trim();
+      state.shopIntro = document.getElementById("inIntro").value.trim();
+      state.bookingForm = document.getElementById("inBookingForm").value;
+
+      const schL = [...document.querySelectorAll(".ad-sch-label")];
+      const schD = [...document.querySelectorAll(".ad-sch-detail")];
+      state.schedule = schL.map((el, i) => ({ label: el.value.trim(), detail: (schD[i]?.value ?? "").trim() }));
+
+      const srvN = [...document.querySelectorAll(".ad-srv-name")];
+      const srvP = [...document.querySelectorAll(".ad-srv-price")];
+      const srvNote = [...document.querySelectorAll(".ad-srv-note")];
+      state.services = srvN.map((el, i) => ({
+        name: el.value.trim(),
+        price: (srvP[i]?.value ?? "").trim(),
+        note: (srvNote[i]?.value ?? "").trim()
+      }));
+
+      state.rules = [...document.querySelectorAll(".ad-rule-text")].map((el) => el.value.trim()).filter(Boolean);
+
+      const ordC = [...document.querySelectorAll(".ad-ord-code")];
+      const ordS = [...document.querySelectorAll(".ad-ord-status")];
+      const ordK = [...document.querySelectorAll(".ad-ord-customer")];
+      const ordT = [...document.querySelectorAll(".ad-ord-time")];
+      const ordG = [...document.querySelectorAll(".ad-ord-service")];
+      const ordQ = [...document.querySelectorAll(".ad-ord-qr")];
+
+      state.orders = ordC.map((el, i) => ({
+        code: el.value.trim() || `SKY-${100 + i + 1}`,
+        status: (ordS[i]?.value ?? "Chờ chạy").trim(),
+        customer: (ordK[i]?.value ?? "").trim(),
+        time: (ordT[i]?.value ?? "").trim(),
+        service: (ordG[i]?.value ?? "").trim(),
+        qrPayload: (ordQ[i]?.value ?? "").trim()
+      }));
+    }
+
+    function applyAdminState(shouldUpdateHash) {
+      syncAdminInputsToState();
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
+      if (shouldUpdateHash) window.location.hash = `d=${encodeData(state)}`;
+      renderCustomerView();
+      document.getElementById("shareLinkBox").textContent = buildShareUrl();
+    }
+
+    function setAdminMode(open) {
+      isAdminOpen = open;
+      const panel = document.getElementById("adminPanel");
+      const pill = document.getElementById("modePill");
+      const btn = document.getElementById("toggleAdminBtn");
+      if (open) {
+        panel.classList.remove("hidden");
+        pill.textContent = "CHẾ ĐỘ ADMIN (ĐANG CHỈNH SỬA)";
+        pill.classList.add("admin");
+        btn.textContent = "Ẩn chỉnh sửa (Về chế độ Khách)";
+        renderAdminForms();
+      } else {
+        panel.classList.add("hidden");
+        pill.textContent = "CHẾ ĐỘ KHÁCH (CHỈ XEM)";
+        pill.classList.remove("admin");
+        btn.textContent = "Mở chỉnh sửa (Admin)";
+      }
+    }
+
+    async function copyText(text, toastEl, message = "Đã sao chép!") {
+      try {
+        await navigator.clipboard.writeText(text);
+        toastEl.textContent = message;
+      } catch {
+        toastEl.textContent = "Hãy copy thủ công link/nội dung nhé.";
+      }
+      setTimeout(() => { toastEl.textContent = ""; }, 2500);
+    }
+
+    document.getElementById("handbookTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-tab]");
+      if (!btn) return;
+      activeTab = btn.dataset.tab;
+      document.querySelectorAll("#handbookTabs .tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderHandbook();
+    });
+
+    document.getElementById("toggleAdminBtn").addEventListener("click", () => setAdminMode(!isAdminOpen));
+
+    document.getElementById("copyCustomerLinkBtn").addEventListener("click", () => {
+      applyAdminState(true);
+      copyText(buildShareUrl(), document.getElementById("topToast"), "Đã copy link cho khách!");
+    });
+
+    document.getElementById("copyFormBtn").addEventListener("click", () => {
+      copyText(state.bookingForm, document.getElementById("formToast"), "Đã sao chép form!");
+    });
+
+    document.getElementById("addSchBtn").addEventListener("click", () => {
+      syncAdminInputsToState();
+      state.schedule.push({ label: "Khung giờ mới", detail: "Cập nhật slot trống" });
+      renderAdminForms();
+    });
+
+    document.getElementById("addSrvBtn").addEventListener("click", () => {
+      syncAdminInputsToState();
+      state.services.push({ name: "Gói mới", price: "Liên hệ", note: "Mô tả dịch vụ" });
+      renderAdminForms();
+    });
+
+    document.getElementById("addRuleBtn").addEventListener("click", () => {
+      syncAdminInputsToState();
+      state.rules.push("Lưu ý mới cho khách");
+      renderAdminForms();
+    });
+
+    document.getElementById("addOrderBtn").addEventListener("click", () => {
+      syncAdminInputsToState();
+      const nextNum = 100 + state.orders.length + 1;
+      const code = `SKY-${nextNum}`;
+      state.orders.push({
+        code,
+        customer: "Khách mới",
+        service: "CR 3 vạch",
+        time: "Hôm nay",
+        status: "Chờ chạy",
+        qrPayload: `DON:${code}|GOI:CR 3 vạch|GIO:Hom nay`
+      });
+      renderAdminForms();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (e.target.matches("[data-del-sch]")) {
+        syncAdminInputsToState();
+        state.schedule.splice(Number(e.target.dataset.delSch), 1);
+        renderAdminForms();
+      }
+      if (e.target.matches("[data-del-srv]")) {
+        syncAdminInputsToState();
+        state.services.splice(Number(e.target.dataset.delSrv), 1);
+        renderAdminForms();
+      }
+      if (e.target.matches("[data-del-rule]")) {
+        syncAdminInputsToState();
+        state.rules.splice(Number(e.target.dataset.delRule), 1);
+        renderAdminForms();
+      }
+      if (e.target.matches("[data-del-ord]")) {
+        syncAdminInputsToState();
+        state.orders.splice(Number(e.target.dataset.delOrd), 1);
+        renderAdminForms();
+      }
+    });
+
+    document.addEventListener("input", (e) => {
+      if (e.target.closest("#adminPanel")) {
+        syncAdminInputsToState();
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
+        renderCustomerView();
+        document.getElementById("shareLinkBox").textContent = buildShareUrl();
+      }
+    });
+
+    document.getElementById("saveAndLinkBtn").addEventListener("click", () => {
+      applyAdminState(true);
+      copyText(buildShareUrl(), document.getElementById("adminToast"), "Đã cập nhật & copy link cho khách!");
+    });
+
+    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+      state = normalizeState(DEFAULT_DATA);
+      localStorage.removeItem(DRAFT_KEY);
+      window.location.hash = "";
+      renderCustomerView();
+      renderAdminForms();
+      document.getElementById("adminToast").textContent = "Đã khôi phục mặc định.";
+      setTimeout(() => { document.getElementById("adminToast").textContent = ""; }, 2000);
+    });
+
+    renderCustomerView();
+    renderHandbook();
+    setAdminMode(isAdminOpen);
+  </script>
+</body>
+</html>
